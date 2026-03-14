@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Guesser</title>
+    <meta name="description" content="A live audio web game where an AI guesses geography facts!">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=18">
+</head>
+
+<body>
+    <div class="layout-wrapper">
+        <!-- Desktop Sidebar -->
+        <aside class="mission-sidebar desktop-only fade-in">
+            <h2>🌍 MISSION BRIEFING</h2>
+            <ul class="briefing-list">
+                <li><strong>Objective:</strong> Describe the word to the AI. Don't say the word itself!</li>
+                <li><strong>Time Bonus:</strong> +10s for every correct guess. ✅</li>
+                <li><strong>Skip Penalty:</strong> -5s if you use the 'Skip' button. ⏭️</li>
+                <li><strong>Tip:</strong> The AI is always listening. Speak clearly!</li>
+            </ul>
+        </aside>
+
+        <!-- Mobile Info Button & Modal -->
+        <button id="info-btn" class="info-btn mobile-only">?</button>
+        <div id="info-modal" class="modal">
+            <div class="modal-content">
+                <span id="close-modal" class="close-btn">&times;</span>
+                <h2>🌍 MISSION BRIEFING</h2>
+                <ul class="briefing-list">
+                    <li><strong>Objective:</strong> Describe the word to the AI. Don't say the word itself!</li>
+                    <li><strong>Time Bonus:</strong> +10s for every correct guess. ✅</li>
+                    <li><strong>Skip Penalty:</strong> -5s if you use the 'Skip' button. ⏭️</li>
+                    <li><strong>Tip:</strong> The AI is always listening. Speak clearly!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <header>
+                <h1>Globe Trotter</h1>
+                <p>Describe the concept to your AI Voice Guesser!</p>
+            </header>
+
+            <main>
+                <div class="stats-row">
+                    <div class="stat-circle pulse">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timer">60</span>
+                    </div>
+                    <div class="stat-circle">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="score">0</span>
+                    </div>
+                </div>
+
+                <div class="card slide-up">
+                    <div class="card-label">Secret Word</div>
+                    <div class="active-word" id="active-word">Press Start</div>
+                    <div class="hint-text fade-in" id="hint-text"
+                        style="display: none; color: var(--mint-green); font-style: italic; margin-top: 1rem; font-size: 0.9rem;">
+                    </div>
+                </div>
+
+                <div class="controls fade-in">
+                    <button id="start-btn" class="primary-btn">Start Game</button>
+                    <button id="skip-btn" class="secondary-btn" disabled>Skip</button>
+                </div>
+                <div id="status" class="status-msg fade-in">Ready to play</div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app_v2.js?v=18"></script>
+</body>
+
+</html>
